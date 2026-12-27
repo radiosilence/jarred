@@ -1,0 +1,22 @@
+[package]
+name = "jarred"
+version = "0.0.0"
+edition = "2024"
+description = "Kubernetes charts as Pkl packages, for Brinery"
+license = "MIT"
+repository = "https://github.com/radiosilence/jarred"
+readme = "README.md"
+keywords = ["pkl", "kubernetes", "infrastructure", "chart"]
+categories = ["development-tools"]
+include = ["/src", "/pkl", "/README.md", "/CHANGELOG.md", "/LICENSE"]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
